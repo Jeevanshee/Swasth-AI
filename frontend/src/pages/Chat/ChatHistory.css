@@ -1,0 +1,60 @@
+/* Smart Health Conversations - Babylon Theme */
+.smart-history-container { display: flex; flex-direction: column; gap: 1.5rem; max-width: 1000px; margin: 0 auto; padding-bottom: 4rem; }
+.history-header { display: flex; flex-direction: column; padding: 1.5rem 2rem; gap: 1.5rem; }
+.header-top-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+.header-title-box { display: flex; align-items: center; gap: 1rem; }
+.header-icon-box { width: 48px; height: 48px; border-radius: 12px; background: rgba(52, 211, 153, 0.15); color: var(--accent-primary); display: flex; align-items: center; justify-content: center; }
+.header-title-box h2 { font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+.header-title-box p { font-size: 0.85rem; color: var(--text-muted); }
+.header-actions-box { display: flex; align-items: center; gap: 1rem; }
+.search-wrapper { position: relative; display: flex; align-items: center; }
+.search-icon { position: absolute; left: 12px; color: var(--text-muted); }
+.search-wrapper input { background: var(--surface-2); border: 1px solid var(--border); color: var(--text-primary); padding: 10px 14px 10px 36px; border-radius: 50px; font-size: 0.85rem; width: 260px; transition: all 0.25s; outline: none; }
+.search-wrapper input:focus { border-color: var(--accent-primary); box-shadow: 0 0 12px rgba(52, 211, 153, 0.15); }
+.filter-circle-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); color: var(--text-primary); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; border: 1px solid var(--border); }
+.filter-circle-btn:hover { background: var(--surface); }
+.header-bottom-row { border-top: 1px solid var(--border); padding-top: 1rem; }
+.filter-chips { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.filter-chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--text-secondary); padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.filter-chip:hover { background: var(--surface); }
+.filter-chip.active { background: var(--accent-glow); border-color: var(--accent-primary); color: var(--accent-primary); }
+.history-layout-main { display: flex; flex-direction: column; gap: 2rem; }
+.resume-card { padding: 1.5rem 2rem; background: var(--surface); border: 1px solid var(--border); position: relative; border-radius: var(--radius-lg);}
+.resume-card:hover { border-color: var(--accent-primary); }
+.resume-badge { position: absolute; top: -10px; left: 2rem; background: var(--surface-dark); border: 1px solid var(--accent-primary); color: var(--accent-primary); padding: 2px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+.resume-content { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.resume-text h3 { font-size: 1.15rem; color: var(--text-primary); margin-bottom: 0.25rem; }
+.resume-text p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+.chat-groups-wrapper { display: flex; flex-direction: column; gap: 2.5rem; }
+.group-title { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+.chat-cards-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.smart-chat-card { display: flex; align-items: center; gap: 1.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius-md); position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: all 0.2s; }
+.smart-chat-card:hover { border-color: var(--accent-primary); }
+.card-left { flex-shrink: 0; }
+.card-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.card-center { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
+.card-center h4 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text-primary); }
+.ai-summary { display: flex; align-items: flex-start; gap: 0.5rem; }
+.ai-badge { font-size: 0.65rem; font-weight: 800; color: #a855f7; background: rgba(168, 85, 247, 0.15); padding: 1px 6px; border-radius: 4px; display: flex; align-items: center; line-height: 1; }
+.ai-summary p { margin: 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; }
+.card-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-top: 0.2rem;}
+.card-meta .dot { font-size: 1rem; line-height: 0; }
+.card-right { display: flex; align-items: center; justify-content: flex-end; width: 280px; position: relative; }
+.status-tag { padding: 4px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; transition: opacity 0.25s; }
+.card-hover-actions { position: absolute; right: 0; display: flex; align-items: center; gap: 0.5rem; opacity: 0; transform: translateX(10px); transition: all 0.25s; background: linear-gradient(90deg, transparent, var(--surface) 15%); padding-left: 20px; }
+.smart-chat-card:hover .status-tag { opacity: 0; }
+.smart-chat-card:hover .card-hover-actions { opacity: 1; transform: translateX(0); }
+.action-btn-sm { border: none; font-size: 0.75rem; font-weight: 700; border-radius: 50px; padding: 6px 12px; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; gap: 4px; }
+.text-btn { background: var(--surface-2); color: var(--text-secondary); border: 1px solid var(--border); }
+.text-btn:hover { color: var(--text-primary); background: var(--surface); }
+.red-btn { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+.red-btn:hover { background: rgba(239, 68, 68, 0.2); }
+.primary-btn-sm { background: linear-gradient(135deg, var(--accent-primary), var(--success)); color: #fff; border: 1px solid transparent;}
+.primary-btn-sm:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(52, 211, 153, 0.25); filter: brightness(1.05); }
+.empty-smart-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 2rem; text-align: center; border: 1px dashed var(--border); background: var(--surface); border-radius: var(--radius-lg); }
+.empty-icon { color: var(--text-muted); margin-bottom: 1rem; }
+.empty-smart-state h3 { font-size: 1.2rem; margin-bottom: 0.25rem; color: var(--text-primary); }
+.empty-smart-state p { font-size: 0.9rem; color: var(--text-secondary); max-width: 300px; line-height: 1.5; }
+@media (max-width: 768px) { .header-top-row { flex-direction: column; align-items: flex-start; } .search-wrapper input { width: 100%; } .smart-chat-card { flex-direction: column; align-items: flex-start; gap: 1rem; } .card-right { width: 100%; justify-content: flex-start; } .card-hover-actions { position: relative; opacity: 1; transform: none; background: none; padding-left: 0; } .status-tag { display: none; } .resume-content { flex-direction: column; align-items: flex-start; } }
+
+/* Light theme overrides removed because using CSS variables */
