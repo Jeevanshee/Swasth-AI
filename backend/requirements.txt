@@ -13,3 +13,11 @@ cachetools
 email-validator
 passlib[bcrypt]
 PyJWT
+ollama
+langchain
+langchain-community
+pinecone-client
+chromadb
+pypdf
+bcrypt
+psycopg2-binary

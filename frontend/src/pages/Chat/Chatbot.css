@@ -1,12 +1,13 @@
 /* ChatGPT Aesthetic Redesign */
 .chat-container {
-    height: calc(100vh - 160px);
+    height: calc(100vh - 90px);
     display: flex;
     flex-direction: column;
     background: transparent;
     border: none;
     position: relative;
     max-width: 100%;
+    width: 100%;
 }
 
 /* Floating Clean Header */
@@ -54,12 +55,13 @@
 .messages-area {
     flex: 1;
     overflow-y: auto;
-    padding: 5rem 1rem 140px 1rem; /* Clearances for absolute floating elements */
+    padding: 2rem 1rem 120px 1rem; /* Reduced top padding for more space */
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    align-items: center; /* Center the entire timeline */
+    gap: 1.5rem; /* Reduced gap between messages */
+    align-items: center; 
     scroll-behavior: smooth;
+    width: 100%;
 }
 
 /* The actual max-width constraint for ChatGPT styling */
@@ -81,7 +83,7 @@
 .message-content {
     display: flex;
     gap: 16px;
-    max-width: 85%;
+    max-width: 95%;
 }
 
 .message-wrapper.user .message-content {
@@ -117,9 +119,8 @@
     font-size: 1.05rem;
     color: var(--text-primary);
     overflow-wrap: break-word;
-    white-space: pre-wrap;
     max-width: 100%;
-    flex: 1; /* Flow organically down column */
+    flex: 1;
 }
 
 /* Bot format: Transparent Streaming Text Flow */
@@ -127,24 +128,45 @@
     background: transparent;
     padding: 0.4rem 0; 
     border: none;
+    white-space: normal; /* Let ReactMarkdown control its own formatting */
 }
 
 /* User format: Distinct Pill Shape */
 .message-wrapper.user .chat-bubble {
-    background: var(--surface-2);
-    padding: 0.8rem 1.25rem;
+    background: rgba(0, 220, 130, 0.08);
+    padding: 1rem 1.4rem;
     border-radius: 20px;
     border-top-right-radius: 4px; 
+    border: 1px solid rgba(0, 220, 130, 0.25);
     width: fit-content;
     flex: none; /* Hug text natively without spanning max-width */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
 /* Formatting within bubbles */
+.msg-text {
+    width: 100%;
+}
 .msg-text p {
-    margin: 0 0 1rem 0;
+    margin: 0 0 0.15rem 0;
 }
 .msg-text p:last-child {
     margin-bottom: 0;
+}
+.msg-text h1, .msg-text h2, .msg-text h3 {
+    margin: 0.6rem 0 0.2rem 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+.msg-text ul, .msg-text ol {
+    margin: 0.1rem 0 0.2rem 1.2rem;
+    padding: 0;
+}
+.msg-text li {
+    margin-bottom: 0.05rem;
+}
+.msg-text li > p {
+    margin: 0; /* ReactMarkdown wraps li content in p, this kills extra space */
 }
 .message-wrapper.bot .chat-bubble strong {
     font-weight: 700;

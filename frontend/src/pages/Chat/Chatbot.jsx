@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { Send, Sparkles, Edit3 } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
 import './Chatbot.css';
 
 const DISEASE_DATA = {
@@ -83,7 +84,7 @@ const Chatbot = () => {
     const [messages, setMessages] = useState([{
         id: 'welcome-msg',
         sender: 'bot',
-        text: "Hello! I am Swasth AI. How can I assist you with your health today?",
+        text: "👋 **Welcome to Swasth AI**\n\nI am your clinical-grade medical assistant. Please describe your symptoms or ask a health-related question to begin.",
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }]);
     const [inputText, setInputText] = useState('');
@@ -152,9 +153,6 @@ const Chatbot = () => {
         };
 
         setMessages(prev => {
-            if (prev.length === 1 && prev[0].id === 'welcome-msg') {
-                return [userMessage];
-            }
             return [...prev, userMessage];
         });
         setInputText('');
@@ -197,7 +195,8 @@ const Chatbot = () => {
             
             if (!res.ok) throw new Error('Network response was not ok');
             const data = await res.json();
-            const replyText = data.response || "I'm sorry, I couldn't process that.";
+            const replyText = (data.response || "I'm sorry, I couldn't process that.")
+                .replace(/\n{2,}/g, '\n'); // Strip blank lines — pre-wrap was bleeding LLM whitespace into the UI
 
             // Save bot message to DB
             if (currentSessionId && token) {
@@ -239,7 +238,7 @@ const Chatbot = () => {
         setMessages([{
             id: 'welcome-msg',
             sender: 'bot',
-            text: "Hello! I am Swasth AI. How can I assist you with your health today?",
+            text: "**Welcome to Swasth AI**\nI'm here to help with your health concerns. Please describe your symptoms or ask any medical question.",
             time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }]); 
     };
@@ -260,22 +259,7 @@ const Chatbot = () => {
             {/* Main Centered Messaging Feed */}
             <div className="messages-area">
                 
-                {/* ChatGPT Style Empty State Dashboard */}
-                {messages.length === 1 && messages[0].id === 'welcome-msg' && (
-                    <div className="empty-dashboard">
-                        <div className="hero-icon">
-                            <Sparkles size={28} />
-                        </div>
-                        <h2>How can I help you today?</h2>
-                        <div className="dashboard-prompts-grid">
-                            {QUICK_PROMPTS.map((prompt, idx) => (
-                                <button key={idx} className="prompt-card" onClick={() => processMessage(prompt)}>
-                                    {prompt}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-                )}
+                {/* Deleted static dashboard prompts per user request */}
 
                 {messages.map((msg) => (
                     <React.Fragment key={msg.id}>
@@ -286,16 +270,7 @@ const Chatbot = () => {
                                 </div>
                                 <div className="chat-bubble">
                                     <div className="msg-text">
-                                        {msg.text.split('\n').map((line, i) => (
-                                            <p key={i} style={{ minHeight: line === '' ? '0.5em' : 'auto' }}>
-                                                {line.split(/(\*\*.*?\*\*)/).map((part, j) => {
-                                                    if (part.startsWith('**') && part.endsWith('**')) {
-                                                        return <strong key={j}>{part.slice(2, -2)}</strong>;
-                                                    }
-                                                    return part;
-                                                })}
-                                            </p>
-                                        ))}
+                                        <ReactMarkdown>{msg.text}</ReactMarkdown>
                                     </div>
                                 </div>
                             </div>

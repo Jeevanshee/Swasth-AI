@@ -10,8 +10,20 @@ import ReportScanner from './pages/Reports/ReportScanner';
 import Profile from './pages/Profile/Profile';
 import MentalHealth from './pages/MentalHealth/MentalHealth';
 import Login from './pages/Auth/Login';
-
 import { UserProvider, useUser } from './context/UserContext';
+import axios from 'axios';
+
+axios.interceptors.response.use(
+  response => response,
+  error => {
+    if (error.response && error.response.status === 401) {
+      localStorage.removeItem('token');
+      // Force reload to un-authenticate frontend state
+      window.location.href = '/login';
+    }
+    return Promise.reject(error);
+  }
+);
 
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated } = useUser();
